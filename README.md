@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![الكارت الأول لدعوة الزفاف](./assets/first-card.png)
+<img src="./assets/first-card.png" alt="الكارت الأول لدعوة الزفاف" width="100" />
 
 </div>
 
