@@ -112,8 +112,8 @@ window.INVITATION_DATA = {
       en: "Mai",
     },
     heroSub: {
-      ar: "لحضور حفل زفافنا السعيد",
-      en: "To celebrate our wedding",
+      ar: "يسرّنا ويشرّفنا أن تشاركونا فرحة هذا اليوم المميّز، بحضوركم تكتمل سعادتنا وتُخلّد ذكريات لا تُنسى",
+      en: "It brings us joy and honor to share this special day with you. With your presence, our happiness is complete and unforgettable memories will be made",
     },
     heroDateLine: {
       ar: "الخميس · 7 يناير 2027 · 7:00 مساءً",
@@ -216,28 +216,12 @@ window.INVITATION_DATA = {
       en: "With love, gratitude, and joyful hearts, we invite you to share in the beginning of our forever together.",
     },
     familiesIntro: {
-      ar: "بمباركة أهلهم الكرام",
-      en: "With the blessing of their families",
-    },
-    groomFamilyRole: {
-      ar: "عائلة العريس",
-      en: "Family of the Groom",
-    },
-    groomFamilyName: {
-      ar: "والد العريس وأسرته الكريمة",
-      en: "The Groom's Family",
-    },
-    brideFamilyRole: {
-      ar: "عائلة العروسة",
-      en: "Family of the Bride",
-    },
-    brideFamilyName: {
-      ar: "والد العروسة وأسرتها الكريمة",
-      en: "The Bride's Family",
+      ar: "بمباركة أهلنا وودّكم",
+      en: "With the blessing of our families and your well wishes",
     },
     familiesClosing: {
-      ar: "وبحضوركم تكتمل فرحتنا",
-      en: "Your presence completes our joy",
+      ar: "يسعدنا أن تشاركوا معنا هذه اللحظة السعيدة",
+      en: "We would be delighted to share this happy moment with you",
     },
 
     // --- الصفحة 5: مكان الحفل والخريطة ---
