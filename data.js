@@ -116,7 +116,7 @@ window.INVITATION_DATA = {
       en: "To celebrate our wedding",
     },
     heroDateLine: {
-      ar: "الخميس · ٧ يناير ٢٠٢٧ · ٧:٠٠ مساءً",
+      ar: "الخميس · 7 يناير 2027 · 7:00 مساءً",
       en: "Thursday · 7 January 2027 · 7:00 PM",
     },
 
@@ -134,7 +134,7 @@ window.INVITATION_DATA = {
       en: "“And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy.”",
     },
     surahLabel: {
-      ar: "سورة الروم · ٢١",
+      ar: "سورة الروم · 21",
       en: "Surah Ar-Rum · 30:21",
     },
 
@@ -190,7 +190,7 @@ window.INVITATION_DATA = {
       en: "Seconds",
     },
     cdDateLine: {
-      ar: "الخميس · ٧ يناير ٢٠٢٧ · ٧:٠٠ مساءً",
+      ar: "الخميس · 7 يناير 2027 · 7:00 مساءً",
       en: "Thursday · 7 January 2027 · 7:00 PM",
     },
     addToCal: {
