@@ -5,7 +5,13 @@
 
 const DATA = window.INVITATION_DATA;
 const SETTINGS = DATA.settings;
-const I18N = { ar: DATA.ar, en: DATA.en };
+const TEXTS = DATA.texts;
+
+function tVal(key) {
+  const entry = TEXTS[key];
+  if (!entry) return "";
+  return typeof entry === "string" ? entry : (entry[lang] ?? entry.ar ?? "");
+}
 
 /* ---------- State ---------- */
 const queryLang = new URLSearchParams(window.location.search).get("lang");
@@ -59,22 +65,23 @@ function initLinks() {
 
   const q = encodeURIComponent(SETTINGS.mapQuery || "");
   mapEmbedUrl = `https://maps.google.com/maps?q=${q}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
-  document.getElementById("mapLink").href =
+  const resolvedMapUrl =
     SETTINGS.mapUrl || `https://www.google.com/maps/search/?api=1&query=${q}`;
+  document.getElementById("mapLink").href = resolvedMapUrl;
+  document.getElementById("liveMapLink").href = resolvedMapUrl;
 
   updateCalendarLink();
 }
 
 function updateCalendarLink() {
-  const t = I18N[lang];
   const start = new Date(SETTINGS.eventDateISO);
   const end = new Date(
     start.getTime() + (SETTINGS.eventDurationHours || 4) * 3600 * 1000
   );
   const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
-  const calTitle = encodeURIComponent(t.calendarTitle || t.pageTitle);
-  const calLoc = encodeURIComponent(`${t.venueName}, ${t.venueAddr}`);
-  const calDetails = encodeURIComponent(t.calendarDetails || "");
+  const calTitle = encodeURIComponent(tVal("calendarTitle") || tVal("pageTitle"));
+  const calLoc = encodeURIComponent(`${tVal("venueName")}, ${tVal("venueAddr")}`);
+  const calDetails = encodeURIComponent(tVal("calendarDetails"));
   document.getElementById("calLink").href =
     `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${fmt(start)}/${fmt(end)}&location=${calLoc}&details=${calDetails}`;
 }
@@ -87,44 +94,43 @@ function setMeta(selector, content) {
 /* ---------- Language Switching ---------- */
 function applyLang(nextLang) {
   lang = nextLang === "en" ? "en" : "ar";
-  const t = I18N[lang];
   const html = document.documentElement;
   html.lang = lang;
   html.dir = lang === "ar" ? "rtl" : "ltr";
   body.dataset.lang = lang;
-  document.title = t.pageTitle;
+  document.title = tVal("pageTitle");
 
-  setMeta('meta[name="description"]', t.metaDescription);
-  setMeta('meta[property="og:title"]', t.pageTitle);
-  setMeta('meta[property="og:description"]', t.metaDescription);
+  setMeta('meta[name="description"]', tVal("metaDescription"));
+  setMeta('meta[property="og:title"]', tVal("pageTitle"));
+  setMeta('meta[property="og:description"]', tVal("metaDescription"));
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
-    if (key in t) el.textContent = t[key];
+    if (key in TEXTS) el.textContent = tVal(key);
   });
 
   langBtn.querySelectorAll(".lang-opt").forEach((opt) => {
     opt.classList.toggle("is-active", opt.dataset.l === lang);
   });
 
-  langBtn.setAttribute("aria-label", t.langToggleAria);
-  shareBtn.setAttribute("aria-label", t.shareAria);
-  audioBtn.setAttribute("aria-label", t.audioAria);
-  sealBtn.setAttribute("aria-label", t.sealAria);
-  mapFrame.setAttribute("title", t.mapIframeTitle);
+  langBtn.setAttribute("aria-label", tVal("langToggleAria"));
+  shareBtn.setAttribute("aria-label", tVal("shareAria"));
+  audioBtn.setAttribute("aria-label", tVal("audioAria"));
+  sealBtn.setAttribute("aria-label", tVal("sealAria"));
+  mapFrame.setAttribute("title", tVal("mapIframeTitle"));
 
   updateCalendarLink();
+  updateCountdown();
   updateHintLabel();
 }
 
 function updateHintLabel() {
-  const t = I18N[lang];
   if (!isOpen) {
-    hintText.textContent = t.tapSeal;
+    hintText.textContent = tVal("tapSeal");
   } else if (currentPage >= totalPages - 1) {
-    hintText.textContent = t.backToTop;
+    hintText.textContent = tVal("backToTop");
   } else {
-    hintText.textContent = t.scrollDown;
+    hintText.textContent = tVal("scrollDown");
   }
 }
 
@@ -157,7 +163,7 @@ document.addEventListener("click", () => {
 
 shareWhatsApp.addEventListener("click", () => {
   const url = window.location.href;
-  const text = `${I18N[lang].shareMessage}\n${url}`;
+  const text = `${tVal("shareMessage")}\n${url}`;
   window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
 });
 
@@ -173,7 +179,7 @@ shareCopy.addEventListener("click", async () => {
     document.execCommand("copy");
     tmp.remove();
   }
-  showToast(I18N[lang].copiedToast);
+  showToast(tVal("copiedToast"));
 });
 
 /* ---------- Audio Player ---------- */
@@ -334,27 +340,73 @@ function startAutoTimer() {
   autoRaf = requestAnimationFrame(tick);
 }
 
-/* ---------- Live Countdown Timer ---------- */
+/* ---------- Live Event Timer (Countdown -> Live Now -> Elapsed) ---------- */
+const eventStatusPage = document.getElementById("eventStatusPage");
+const cdEyebrowEl = document.getElementById("cdEyebrow");
+const cdTitleEl = document.getElementById("cdTitle");
+const countdownGrid = document.getElementById("countdown");
+const liveBanner = document.getElementById("liveBanner");
+const calLinkEl = document.getElementById("calLink");
+const liveMapLinkEl = document.getElementById("liveMapLink");
+const pastNoteEl = document.getElementById("pastNote");
 const cdDays = document.getElementById("cdDays");
 const cdHours = document.getElementById("cdHours");
 const cdMins = document.getElementById("cdMins");
 const cdSecs = document.getElementById("cdSecs");
-const targetMs = new Date(SETTINGS.eventDateISO).getTime();
+const startMs = new Date(SETTINGS.eventDateISO).getTime();
+const endMs = startMs + (SETTINGS.eventDurationHours || 4) * 3600 * 1000;
 
 function pad2(n) {
   return String(Math.max(0, Math.floor(n))).padStart(2, "0");
 }
 
-function updateCountdown() {
-  const diff = Math.max(0, targetMs - Date.now());
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor((diff % 86400000) / 3600000);
-  const m = Math.floor((diff % 3600000) / 60000);
-  const s = Math.floor((diff % 60000) / 1000);
+function renderTimerDiff(ms) {
+  const safe = Math.max(0, ms);
+  const d = Math.floor(safe / 86400000);
+  const h = Math.floor((safe % 86400000) / 3600000);
+  const m = Math.floor((safe % 3600000) / 60000);
+  const s = Math.floor((safe % 60000) / 1000);
   cdDays.textContent = String(d).padStart(2, "0");
   cdHours.textContent = pad2(h);
   cdMins.textContent = pad2(m);
   cdSecs.textContent = pad2(s);
+}
+
+function updateCountdown() {
+  const now = Date.now();
+  let phase = "upcoming";
+  if (now >= startMs && now < endMs) phase = "live";
+  else if (now >= endMs) phase = "past";
+
+  eventStatusPage.dataset.phase = phase;
+
+  if (phase === "upcoming") {
+    cdEyebrowEl.textContent = tVal("cdEyebrow");
+    cdTitleEl.textContent = tVal("cdTitle");
+    countdownGrid.hidden = false;
+    liveBanner.hidden = true;
+    calLinkEl.hidden = false;
+    liveMapLinkEl.hidden = true;
+    pastNoteEl.hidden = true;
+    renderTimerDiff(startMs - now);
+  } else if (phase === "live") {
+    cdEyebrowEl.textContent = tVal("cdLiveEyebrow");
+    cdTitleEl.textContent = tVal("cdLiveTitle");
+    countdownGrid.hidden = true;
+    liveBanner.hidden = false;
+    calLinkEl.hidden = true;
+    liveMapLinkEl.hidden = false;
+    pastNoteEl.hidden = true;
+  } else {
+    cdEyebrowEl.textContent = tVal("cdPastEyebrow");
+    cdTitleEl.textContent = tVal("cdPastTitle");
+    countdownGrid.hidden = false;
+    liveBanner.hidden = true;
+    calLinkEl.hidden = true;
+    liveMapLinkEl.hidden = true;
+    pastNoteEl.hidden = false;
+    renderTimerDiff(now - startMs);
+  }
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
