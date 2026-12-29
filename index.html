@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3a0d14" />
+  <title>إسلام و مي | دعوة زفاف</title>
+  <meta name="description" content="يسعدنا دعوتكم لمشاركتنا فرحتنا في حفل زفاف إسلام و مي" />
+  <meta property="og:title" content="إسلام و مي | دعوة زفاف" />
+  <meta property="og:description" content="بكل الحب نُدعوكم لمشاركتنا أجمل ليالي العمر" />
+
+  <!-- Google Fonts: Arabic Calligraphy & English Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Amiri+Quran&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Pinyon+Script&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-closed" data-lang="ar">
+
+  <!-- Blurred desktop outer backdrop -->
+  <div class="desktop-backdrop" aria-hidden="true"></div>
+
+  <!-- Centered 9:16 Stage -->
+  <main class="stage" id="stage" aria-label="دعوة زفاف إسلام و مي">
+
+    <!-- Floral Burgundy Scene Background -->
+    <div class="scene-bg" aria-hidden="true"></div>
+    <div class="scene-vignette" aria-hidden="true"></div>
+
+    <!-- Ambient Gold Dust & Falling Petals Canvas -->
+    <canvas id="petals" aria-hidden="true"></canvas>
+
+    <!-- Floating Top Navigation Bar -->
+    <header class="topbar" dir="ltr">
+      <div class="topbar-left">
+        <!-- Language Toggle -->
+        <button class="lang-toggle" id="langBtn" type="button" aria-label="Switch language">
+          <span class="lang-opt" data-l="en">EN</span>
+          <span class="lang-opt is-active" data-l="ar">ع</span>
+        </button>
+
+        <!-- Share Button & Menu -->
+        <div class="share-wrap">
+          <button class="icon-pill" id="shareBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="مشاركة الدعوة">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+          </button>
+
+          <div class="share-menu" id="shareMenu" role="menu" aria-hidden="true">
+            <button class="share-item" id="shareWhatsApp" type="button" role="menuitem">
+              <span class="share-badge share-badge--wa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                </svg>
+              </span>
+              <span data-i18n="shareWhatsapp">واتساب</span>
+            </button>
+            <button class="share-item" id="shareCopy" type="button" role="menuitem">
+              <span class="share-badge share-badge--copy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+              </span>
+              <span data-i18n="shareCopy">نسخ اللينك</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Music Player Button -->
+      <button class="audio-btn" id="audioBtn" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false">
+        <span class="audio-ring" aria-hidden="true"></span>
+        <svg class="audio-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <span class="audio-eq" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </button>
+    </header>
+
+    <!-- Toast Feedback -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Envelope & Card Assembly -->
+    <div class="envelope-stage">
+      <div class="envelope-wrap" id="envelopeWrap">
+
+        <!-- Back Lace Panel + Scalloped Crown -->
+        <div class="env-back" aria-hidden="true">
+          <div class="env-back-crown"></div>
+          <div class="env-back-body">
+            <div class="env-liner">
+              <svg class="liner-crest" viewBox="0 0 120 40" fill="none" aria-hidden="true">
+                <path d="M10 20 Q35 6 60 20 Q85 6 110 20" stroke="rgba(230,198,132,0.45)" stroke-width="1" />
+                <path d="M22 20 Q41 12 60 26 Q79 12 98 20" stroke="rgba(230,198,132,0.3)" stroke-width="0.9" />
+                <circle cx="60" cy="14" r="2.6" fill="rgba(230,198,132,0.5)" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paper Invitation Card (Slides up out of envelope when opened) -->
+        <article class="card" id="card" aria-label="محتوى الدعوة">
+          <div class="card-paper" aria-hidden="true"></div>
+          <div class="card-frame" aria-hidden="true"></div>
+
+          <!-- Decorative Corner Filigree -->
+          <svg class="card-corner card-corner--tl" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M3 45V13C3 7.5 7.5 3 13 3H45" stroke="currentColor" stroke-width="1" />
+            <path d="M8 38V16C8 11.6 11.6 8 16 8H38" stroke="currentColor" stroke-width="0.6" opacity="0.6" />
+            <circle cx="11" cy="11" r="1.8" fill="currentColor" />
+          </svg>
+          <svg class="card-corner card-corner--tr" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M3 45V13C3 7.5 7.5 3 13 3H45" stroke="currentColor" stroke-width="1" />
+            <path d="M8 38V16C8 11.6 11.6 8 16 8H38" stroke="currentColor" stroke-width="0.6" opacity="0.6" />
+            <circle cx="11" cy="11" r="1.8" fill="currentColor" />
+          </svg>
+
+          <!-- Vertical Page Dots Indicator -->
+          <nav class="page-dots" id="pageDots" aria-label="أقسام الدعوة">
+            <button type="button" data-go="0" class="is-active" aria-label="1"></button>
+            <button type="button" data-go="1" aria-label="2"></button>
+            <button type="button" data-go="2" aria-label="3"></button>
+            <button type="button" data-go="3" aria-label="4"></button>
+            <button type="button" data-go="4" aria-label="5"></button>
+            <button type="button" data-go="5" aria-label="6"></button>
+          </nav>
+
+          <!-- Card Pages Viewport -->
+          <div class="card-viewport" id="cardViewport">
+
+            <!-- PAGE 0: Hero / Couple Names -->
+            <section class="page is-active" data-page="0" aria-label="أسماء العروسين">
+              <div class="page-inner page-hero">
+                <p class="eyebrow rv" style="--d:0" data-i18n="heroEyebrow">بكل الحب نُدعوكم</p>
+
+                <div class="ornament rv" style="--d:1" aria-hidden="true">
+                  <span class="orn-line"></span>
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+                  <span class="orn-line"></span>
+                </div>
+
+                <h1 class="couple-names rv" style="--d:2">
+                  <span class="name-main" id="groomName" data-i18n="groomName">إسلام</span>
+                  <span class="name-amp" data-i18n="amp">و</span>
+                  <span class="name-main" id="brideName" data-i18n="brideName">مي</span>
+                </h1>
+
+                <div class="gold-divider rv" style="--d:3" aria-hidden="true">
+                  <span></span><i class="pearl"></i><span></span>
+                </div>
+
+                <p class="hero-sub rv" style="--d:4" data-i18n="heroSub">لحضور حفل زفافنا السعيد</p>
+
+                <div class="date-ribbon rv" style="--d:5">
+                  <span id="heroDateLine" data-i18n="heroDateLine">الجمعة · ٢٢ مايو ٢٠٢٧ · ٧:٠٠ مساءً</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- PAGE 1: Quranic Verse -->
+            <section class="page" data-page="1" aria-label="آية قرآنية">
+              <div class="page-inner page-verse">
+                <div class="ornament-arch rv" style="--d:0" aria-hidden="true">
+                  <svg viewBox="0 0 120 26" fill="none">
+                    <path d="M4 22 C28 22, 36 6, 60 6 C84 6, 92 22, 116 22" stroke="currentColor" stroke-width="1" />
+                    <path d="M22 22 C38 22, 46 12, 60 12 C74 12, 82 22, 98 22" stroke="currentColor" stroke-width="0.6" opacity="0.65" />
+                    <circle cx="60" cy="6" r="2.5" fill="currentColor" />
+                  </svg>
+                </div>
+
+                <p class="basmala rv" style="--d:1" data-i18n="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+
+                <blockquote class="quran-verse rv" style="--d:2" data-i18n="quranVerse">
+                  ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ ﴾
+                </blockquote>
+
+                <p class="verse-translation rv" style="--d:3" data-i18n="verseTranslation"></p>
+
+                <div class="gold-divider rv" style="--d:4" aria-hidden="true">
+                  <span></span><i class="pearl"></i><span></span>
+                </div>
+
+                <p class="surah-label rv" style="--d:4" data-i18n="surahLabel">سورة الروم · ٢١</p>
+              </div>
+            </section>
+
+            <!-- PAGE 2: Countdown & Save the Date -->
+            <section class="page" data-page="2" aria-label="العد التنازلي">
+              <div class="page-inner page-countdown">
+                <p class="eyebrow rv" style="--d:0" data-i18n="cdEyebrow">يتبقّى على ليلة العمر</p>
+                <h2 class="section-title rv" style="--d:1" data-i18n="cdTitle">على موعدٍ مع الفرح</h2>
+
+                <div class="countdown-grid rv" style="--d:2" id="countdown" aria-live="off">
+                  <div class="cd-box">
+                    <span class="cd-num" id="cdDays">00</span>
+                    <span class="cd-lbl" data-i18n="cdDays">يوم</span>
+                  </div>
+                  <div class="cd-box">
+                    <span class="cd-num" id="cdHours">00</span>
+                    <span class="cd-lbl" data-i18n="cdHours">ساعة</span>
+                  </div>
+                  <div class="cd-box">
+                    <span class="cd-num" id="cdMins">00</span>
+                    <span class="cd-lbl" data-i18n="cdMins">دقيقة</span>
+                  </div>
+                  <div class="cd-box">
+                    <span class="cd-num" id="cdSecs">00</span>
+                    <span class="cd-lbl" data-i18n="cdSecs">ثانية</span>
+                  </div>
+                </div>
+
+                <p class="cd-date rv" style="--d:3" id="cdDateLine" data-i18n="cdDateLine">الجمعة · ٢٢ مايو ٢٠٢٧</p>
+
+                <a class="action-pill rv" style="--d:4" id="calLink" href="#" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                    <path d="M9 16l2 2 4-4" />
+                  </svg>
+                  <span data-i18n="addToCal">أضف الموعد إلى التقويم</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- PAGE 3: Story & Families -->
+            <section class="page" data-page="3" aria-label="العائلات">
+              <div class="page-inner page-families">
+                <h2 class="section-title rv" style="--d:0" data-i18n="storyTitle">بداية أجمل حكاية</h2>
+
+                <p class="body-copy rv" style="--d:1" data-i18n="storyBody">
+                  بالودّ والمحبة والقلوب المليئة بالفرح، نتشرّف بدعوتكم لمشاركتنا لحظة بداية رحلتنا معاً.
+                </p>
+
+                <p class="eyebrow eyebrow--gold rv" style="--d:2" data-i18n="familiesIntro">بمباركة أهلهم الكرام</p>
+
+                <div class="families-cards rv" style="--d:3">
+                  <div class="family-card">
+                    <span class="family-role" data-i18n="groomFamilyRole">عائلة العريس</span>
+                    <strong class="family-name" id="groomFamilyName" data-i18n="groomFamilyName">والد العريس وأسرته الكريمة</strong>
+                  </div>
+                  <div class="family-heart" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  </div>
+                  <div class="family-card">
+                    <span class="family-role" data-i18n="brideFamilyRole">عائلة العروسة</span>
+                    <strong class="family-name" id="brideFamilyName" data-i18n="brideFamilyName">والد العروسة وأسرتها الكريمة</strong>
+                  </div>
+                </div>
+
+                <p class="closing-line rv" style="--d:4" data-i18n="familiesClosing">وبحضوركم تكتمل فرحتنا</p>
+              </div>
+            </section>
+
+            <!-- PAGE 4: Venue & Map -->
+            <section class="page" data-page="4" aria-label="مكان الحفل">
+              <div class="page-inner page-venue">
+                <p class="eyebrow rv" style="--d:0" data-i18n="venueEyebrow">بانتظاركم في</p>
+                <h2 class="section-title rv" style="--d:1" data-i18n="venueTitle">مكان الحفل</h2>
+
+                <div class="map-frame rv" style="--d:2">
+                  <iframe
+                    id="mapFrame"
+                    title="موقع حفل الزفاف"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen
+                  ></iframe>
+                </div>
+
+                <p class="venue-name rv" style="--d:3" id="venueName" data-i18n="venueName">قاعة الاحتفالات · القاهرة الجديدة</p>
+                <p class="venue-addr rv" style="--d:3" id="venueAddr" data-i18n="venueAddr">التجمع الخامس، القاهرة، مصر</p>
+
+                <a class="action-pill rv" style="--d:4" id="mapLink" href="#" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span data-i18n="openMap">افتح الموقع على الخريطة</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- PAGE 5: Attendance Guidelines (No Photography & Privacy) -->
+            <section class="page" data-page="5" aria-label="تعليمات الحضور">
+              <div class="page-inner page-guidelines">
+                <p class="eyebrow rv" style="--d:0" data-i18n="guideEyebrow">فضلاً وليس أمراً</p>
+                <h2 class="section-title rv" style="--d:1" data-i18n="guideTitle">تعليمات الحضور</h2>
+
+                <div class="guideline-hero rv" style="--d:2">
+                  <div class="guide-icon-circle guide-icon-circle--lg" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="2" y1="2" x2="22" y2="22" />
+                      <path d="M7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16" />
+                      <path d="M9.5 4h5L17 7h3a2 2 0 0 1 2 2v7.5" />
+                      <path d="M14.121 15.121A3 3 0 1 1 9.88 10.88" />
+                    </svg>
+                  </div>
+                  <h3 class="guide-main-title" data-i18n="guideMainTitle">برجاء عدم التصوير والمحافظة على الخصوصية</h3>
+                  <p class="guide-main-desc" data-i18n="guideMainDesc">
+                    نقدّر تفهمكم وحرصكم على خصوصية العروسين والعائلات الكريمة، لنتشارك معاً أجمل اللحظات بهدوء ومودة.
+                  </p>
+                </div>
+
+                <div class="guideline-list rv" style="--d:3">
+                  <div class="guideline-item">
+                    <span class="guide-icon-sm" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+                        <line x1="12" y1="18" x2="12.01" y2="18" />
+                        <line x1="3" y1="3" x2="21" y2="21" />
+                      </svg>
+                    </span>
+                    <span data-i18n="guideItem1">عدم استخدام الهاتف في تصوير العروس أثناء الحفل</span>
+                  </div>
+
+                  <div class="guideline-item">
+                    <span class="guide-icon-sm" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="M9 12l2 2 4-4" />
+                      </svg>
+                    </span>
+                    <span data-i18n="guideItem2">نعتذر بلطف عن نشر أي صور أو مقاطع عبر مواقع التواصل</span>
+                  </div>
+                </div>
+
+                <div class="signoff rv" style="--d:4">
+                  <div class="gold-divider gold-divider--sm" aria-hidden="true">
+                    <span></span><i class="pearl"></i><span></span>
+                  </div>
+                  <p class="signoff-names" id="signoffNames" data-i18n="signoffNames">إسلام و مي</p>
+                </div>
+              </div>
+            </section>
+
+          </div>
+        </article>
+
+        <!-- Front Lace Pocket (Left, Right & Bottom V-Fold) -->
+        <div class="env-front" aria-hidden="true">
+          <div class="env-pocket-left"></div>
+          <div class="env-pocket-right"></div>
+          <div class="env-pocket-bottom">
+            <svg class="scallop-v" viewBox="0 0 400 180" preserveAspectRatio="none">
+              <path
+                d="M0,18 Q20,2 38,24 Q55,44 76,58 Q96,72 118,86 Q142,102 164,116 Q184,128 200,118 Q216,128 236,116 Q258,102 282,86 Q304,72 324,58 Q345,44 362,24 Q380,2 400,18"
+                fill="none"
+                stroke="rgba(164,95,105,0.45)"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+          <!-- Gold Hairline Seam V -->
+          <svg class="env-seam" viewBox="0 0 400 220" preserveAspectRatio="none">
+            <path d="M0,0 L200,136 L400,0" fill="none" stroke="rgba(214,183,121,0.34)" stroke-width="1" />
+            <path d="M0,220 L152,104" fill="none" stroke="rgba(26,5,9,0.5)" stroke-width="1.2" />
+            <path d="M400,220 L248,104" fill="none" stroke="rgba(26,5,9,0.5)" stroke-width="1.2" />
+          </svg>
+          <!-- Decorative lace medallion crest on bottom front -->
+          <svg class="env-crest" viewBox="0 0 90 54" fill="none">
+            <path d="M12 44 Q45 8 78 44" stroke="rgba(214,183,121,0.32)" stroke-width="0.9" />
+            <path d="M26 46 Q45 22 64 46" stroke="rgba(214,183,121,0.22)" stroke-width="0.7" />
+            <circle cx="45" cy="24" r="3.2" fill="rgba(214,183,121,0.36)" />
+          </svg>
+        </div>
+
+        <!-- 3D Hinged Top Flap -->
+        <div class="env-flap" id="envFlap" aria-hidden="true">
+          <div class="env-flap-outer">
+            <svg class="flap-trim" viewBox="0 0 400 180" preserveAspectRatio="none">
+              <path d="M0,0 L200,164 L400,0" fill="none" stroke="rgba(214,183,121,0.38)" stroke-width="1.2" />
+              <path d="M18,0 L200,148 L382,0" fill="none" stroke="rgba(214,183,121,0.16)" stroke-width="0.8" stroke-dasharray="4 4" />
+            </svg>
+          </div>
+          <div class="env-flap-inner"></div>
+        </div>
+
+        <!-- Gold Heart Wax Seal Trigger Button -->
+        <button class="seal-btn" id="sealBtn" type="button" aria-label="اضغط على الختم لفتح الدعوة">
+          <span class="seal-halo" aria-hidden="true"></span>
+          <span class="seal-halo seal-halo--2" aria-hidden="true"></span>
+          <span class="seal-img-wrap">
+            <img src="assets/seal.png" alt="" draggable="false" />
+            <span class="seal-glint" aria-hidden="true"></span>
+          </span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Bottom Pill Hint / Navigation Button -->
+    <div class="bottom-cta">
+      <button class="hint-pill" id="hintBtn" type="button">
+        <span class="hint-progress" id="hintProgress" aria-hidden="true"></span>
+        <span class="hint-dot" aria-hidden="true">◆</span>
+        <span class="hint-text" id="hintText" data-i18n="tapSeal">اضغط على الختم</span>
+        <span class="hint-dot" aria-hidden="true">◆</span>
+      </button>
+      <svg class="hint-chevron" id="hintChevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </div>
+
+    <!-- Background Music (path configured in data.js -> settings.musicUrl) -->
+    <audio id="bgMusic" preload="metadata" loop></audio>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
