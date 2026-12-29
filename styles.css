@@ -863,6 +863,11 @@ html[lang="en"] .name-amp {
   font-size: 16.5px;
   color: var(--ink-soft);
   font-weight: 400;
+  width: 100%;
+  max-width: 300px;
+  line-height: 1.35;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 html[lang="en"] .hero-sub {
@@ -1619,6 +1624,45 @@ body.is-closed .hint-chevron {
 @keyframes chevBounce {
   0%, 100% { transform: translateY(0); opacity: 0.72; }
   50% { transform: translateY(4px); opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding-inline: 20px;
+  }
+
+  .page-hero {
+    gap: 8px;
+  }
+
+  .hero-sub {
+    max-width: 280px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+  }
+
+  .date-ribbon {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 360px) {
+  .page-hero {
+    gap: 7px;
+  }
+
+  .hero-sub {
+    max-width: 260px;
+    font-size: 11.5px;
+  }
+
+  .name-main {
+    font-size: 42px;
+  }
 }
 
 /* Reduced motion */

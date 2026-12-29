@@ -21,7 +21,8 @@ window.INVITATION_DATA = {
     mapQuery: "قاعة الوادي أجا الدقهلية مصر",
 
     // ملف الموسيقى (بدّله بأي ملف MP3 وضعه داخل فولدر assets)
-    musicUrl: "assets/music.m4a",
+    // musicUrl: "assets/music.m4a",
+    musicUrl: "assets/music.mp3",
     musicVolume: 0.55,
 
     // مدة عرض كل صفحة تلقائياً قبل الانتقال للتالية (بالملّي ثانية)
@@ -112,7 +113,7 @@ window.INVITATION_DATA = {
       en: "Mai",
     },
     heroSub: {
-      ar: "يسرّنا ويشرّفنا أن تشاركونا فرحة هذا اليوم المميّز، بحضوركم تكتمل سعادتنا وتُخلّد ذكريات لا تُنسى",
+      ar: "يسرّنا ويشرّفنا أن تشاركونا فرحة هذا اليوم المميّز،\nبحضوركم تكتمل سعادتنا وتُخلّد ذكريات لا تُنسى",
       en: "It brings us joy and honor to share this special day with you. With your presence, our happiness is complete and unforgettable memories will be made",
     },
     heroDateLine: {
@@ -144,7 +145,7 @@ window.INVITATION_DATA = {
       en: "Counting down to the night of a lifetime",
     },
     cdTitle: {
-      ar: "على موعدٍ مع الفرح",
+      ar: "على موعدٍ مع الحناء",
       en: "Save the Date",
     },
     // أثناء وقت الفرح (لمدة eventDurationHours ساعة)
@@ -272,8 +273,8 @@ window.INVITATION_DATA = {
       en: "Please do not use mobile phones to photograph the bride during the celebration",
     },
     guideItem2: {
-      ar: "نعتذر بلطف عن نشر أي صور أو مقاطع عبر مواقع التواصل",
-      en: "We gently request not posting photos or videos on social media",
+      ar: "الرجاء الاحتفاظ بخصوصية ليلة الحناء",
+      en: "Please respect and preserve the privacy of the henna night",
     },
     signoffNames: {
       ar: "إسلام و مي",
