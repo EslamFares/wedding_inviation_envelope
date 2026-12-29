@@ -355,6 +355,15 @@ const cdMins = document.getElementById("cdMins");
 const cdSecs = document.getElementById("cdSecs");
 const startMs = new Date(SETTINGS.eventDateISO).getTime();
 const endMs = startMs + (SETTINGS.eventDurationHours || 4) * 3600 * 1000;
+const previewParam = new URLSearchParams(window.location.search).get("previewDate");
+const previewAnchorMs = previewParam ? new Date(previewParam).getTime() : NaN;
+const bootRealMs = Date.now();
+
+function getNowMs() {
+  return Number.isFinite(previewAnchorMs)
+    ? previewAnchorMs + (Date.now() - bootRealMs)
+    : Date.now();
+}
 
 function pad2(n) {
   return String(Math.max(0, Math.floor(n))).padStart(2, "0");
@@ -373,7 +382,7 @@ function renderTimerDiff(ms) {
 }
 
 function updateCountdown() {
-  const now = Date.now();
+  const now = getNowMs();
   let phase = "upcoming";
   if (now >= startMs && now < endMs) phase = "live";
   else if (now >= endMs) phase = "past";
